@@ -102,3 +102,47 @@ These are the development standards that were defined for this project:
 23 – **Endpoint URL naming convention** : Every endpoint related to REST API must start with &#39;/api&#39;. Every endpoint must use hyphen for separating words, as in the following example: /api/analysis/vertical-horizontal-analysis .
 
 24 – **License notes** : Every Java class must include the licensing information (according to the BID license) at the beginning of the file.
+
+# Code Repository and License
+
+##
+
+The complete source code of CACAO may be found in a **GIT** repository:
+
+https://github.com/EL-BID/CACAO
+
+The branch &#39; **master**&#39; contains the last version of the code.
+
+The software developed in CACAO project is licensed accordingly to the MIT license. A copy of the license may be found in the &#39;LICENSE.txt&#39; file in the root of the project, including reference to the licenses of third-party components.
+
+The &#39;README.md&#39; file and other &#39;README*.md&#39; in the root of the project includes several information related to:
+
+- Installation procedure for developer environment.
+- Installation procedure for production environment.
+- Additional information for cloud environment.
+
+The root of the project also includes additional files related to Docker Compose for easy deployment on different platforms. The subdirectory &#39;conf&#39; contains additional configuration files used for deployment.
+
+The subdirectories are mostly related to &#39;modules&#39;, as described in the next chapter.
+
+# Project Modules
+
+##
+
+**CACAO** was developed with focus on modularization for increased maintainability. There are several &#39; **modules**&#39; for different purposes as described in this chapter.
+
+Some parts of CACAO were developed as a &#39; **plugin**&#39; in order to separate from the general purpose architecture all domain specific features, such as definitions of &#39;accounting data&#39;. In the future, additional domain-specific features may be developed and introduced as additional plugins in additional modules (for example, there may be a new plugin related to &#39;electronic invoces&#39;). All CACAO plugins must conform to Java Service Provider Interface (SPI) and must implement the interface &#39;_TemplateArchetype_&#39; defined in &#39;api&#39; module.
+
+| **Module Name** | **Module Description** |
+| --- | --- |
+| proxy | This module serves the docker definition for the &#39;PROXY&#39; component of CACAO infrastructure. The main piece of this module is the &#39;Dockerfile&#39; file. The internal &#39;config&#39; subdirectory contains additional configuration settings related to NGINX. There are no source codes defined here. |
+| api | This module contains Java code shared between different modules (&#39;web&#39;, &#39;validator&#39; and &#39;etl&#39;). The resulting JAR is incorporated as a &#39;direct dependency&#39; in each of the other dependent modules and is considered &#39;required&#39; at runtime.It defines the common elements for the entire system, such as the &#39;document template&#39; definition and all its internal field mappings.It also implements some utility methods that are commonly used. |
+| mock\_es | This module is only used for testing each module individually according to unit test cases.This module contains Java code for a utility object that &#39;mocks&#39; an ElasticSearch server with only a few features implemented.Other modules may use this artifact for performing test unit cases without the need of a &#39;real&#39; Elastic Search deployment.It&#39;s not used in runtime. |
+| account | This module contains Java code related to the CACAO Accounting Plug-in.It contains archetype definitions related to account data, such as: Journal, Chart of Accounts, Opening Balances, etc.The validation rules and ETL transformations that are specific to accounting data are also implemented here.The resulting JAR is incorporated to the other modules as an optional dependency and is required for dealing with accounting data. |
+| eureka | This module contains Java code for implementing a simple &#39;Eureka Discovery Server&#39;.There are also additional Docker files for provisioning this application as a container. |
+| web | This module contains Java code related to the &#39;WEB&#39; component. It&#39;s a SpringBoot web application with both user interface and REST interface. There are also additional Docker files for provisioning this application as a container. |
+| validator | This module contains Java code related to the &#39;VALIDATOR&#39; component. It&#39;s a SpringBoot application with a REST interface, but its core functionality is provided by SpringCloud streaming connections (i.e. using KAFKA). There are also additional Docker files for provisioning this application as a container. |
+| etl | This module contains Java code related to the &#39;ETL&#39; component. It&#39;s a SpringBoot application with a REST interface, but its core functionality is provided by SpringCloud streaming connections (i.e. using KAFKA).There are also additional Docker files for provisioning this application as a container. |
+| kibana | This module serves the docker definition for the &#39;Kibana&#39; component of CACAO infrastructure. The main piece of this module is the &#39;Dockerfile&#39; file. There are additional configuration files related to Kibana.There are no source codes defined here. |
+| es | This module serves the docker definition for the &#39;ElasticSearch&#39; component of CACAO infrastructure. The main piece of this module is the &#39;Dockerfile&#39; file. There are additional configuration files related to ElasticSearch.There are no source codes defined here. |
+| tests | This module is only used for integration tests.This module contains Java code for performing the integration tests with all the CACAO modules.It makes use of &#39;test-containers&#39; framework for initiating each component for testing purposes.It does not use &#39;mock-es&#39;. An actual ElasticSearch deployment is used instead.It&#39;s not used in runtime. |
