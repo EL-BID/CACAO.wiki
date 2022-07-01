@@ -28,3 +28,77 @@ The following table summarizes information about these components that are part 
 | Eureka | Apache Eureka | This component is used as a service registration and discovery. The purpose of this component in CACAO is just to keep a reference to all active services, in order to assist a system administrator. |
 | Filesystem | \* | The CACAO file storage may reside in different locations as per the internal configuration provided by the system administrator.The basic deployment configuration makes use of the local file system on the host machine. In cluster or cloud deployment, it&#39;s possible to adopt a distributed or remote file system. |
 
+
+# Development Patterns
+
+##
+
+These are the development standards that were defined for this project:
+
+1 – **Java code documentation:** Every Java class must contain documentation conforming to the JavaDoc standard, in English.
+
+2 – **Charset:** The charset must be UTF-8 for all the following files: Java, HTML, CSS, JS and text files in general.
+
+3 – **API documentation:** Every controller method that exposes some REST functionality to be used by an external audience must adopt SWAGGER annotations (e.g.: @ApiOperation).
+
+4 – **Naming convention:** Every name used for a class, method or field must follow the CamelCase pattern (method starting with a lowercase letter, class with a capital letter), using words in English, preferably short names. Underscores should be avoided, except for naming fields in ElasticSearch mappings or for integration to external resources.
+
+5 – **Internationalization** : Every text message displayed to the user cannot be hardcoded. It must be inserted in &#39;_message.properties_&#39; file of web module and only their key names referenced in code. The same applies to HTML content. Dates, times, months and numbers must be formatted according to the regional conventions. Additional &#39;_message.properties_&#39; files may be considered for different languages support. We have translations for all these messages in at least two languages: English and Spanish.
+
+6 – **Directory structure** : Adopt the MAVEN directory pattern (i.e.: &quot;/src/main/java&quot; for source code related to the application, &quot;/src/main/resources/&quot; for miscellaneous resource files used by the application, &quot;/src/test/java&quot; for source code related to test cases, etc.). All HTML contents used as &#39;template&#39; for generating dynamic pages must be included inside the directory &quot;/src/main/resources/templates&quot;. Every fragment of HTML content that is reused in different HTML pages must be included in the directory &quot;/src/main/resources/templates/fragments&quot;. All static content of type JS, CSS, HTML and images must be included inside the directory &quot;/src/main/resources/static&quot;.
+
+7 – **Java package convention** : All the internal Java packages must be organized according to these standards:
+
+1. All persistent entities must be defined inside the &#39;entities&#39; package.
+2. All repository classes must be defined inside the &#39;repositories&#39; package.
+3. All error/exception class definitions must be defined inside the &#39;errors&#39; package.
+4. All utility classes must be defined inside the &#39;utils&#39; package.
+5. All controller classes exposing user interface must be defined inside the &#39;controllers/ui&#39; package.
+6. All controller classes exposing REST interface must be defined inside the &#39;controllers/rest&#39; package.
+7. All service classes for internal use of the module must be defined in the &#39;controllers/services&#39; package.
+8. All MVC transfer objects from controller to view and vice-versa must be defined inside the &#39;dto&#39; package.
+9. All classes used exclusively for the purpose of configuration must be defined in the &#39;config&#39; package.
+10. All specific code related to security (e.g.: _web-filters_ related to authentication) must be defined in the &#39;sec&#39; package.
+11. All aspect-oriented code (i.e.: _pointcuts_ and _advices_) must be defined in the &#39;aspects&#39; package.
+
+8 – **Dependencies** : All dependencies to third party JAR must be entered in the POM file according to the MAVEN standard. All dependencies must comply to a permissive or weakly protective license, such as: Apache, BSD, MIT, LGPL.
+
+9 – **Test unit cases** : There must be a test case according to JUnit standard for every functionality or set of functionalities.
+
+10 – **Application properties** : Parameters that change the application behavior but are not changed directly often should be defined in the &#39;_application.properties_&#39; file instead of being hardcoded. On the other hand, if the parameter is supposed to be changed frequently, it must not be defined statically, but be dynamically provided through user interface.
+
+11 – **Singletons** : Every &#39;singleton&#39; must be implemented in the form of a &quot;Bean&quot; conforming to the Bean pattern according to the Spring framework.
+
+12 – **Dependency injection** : The internal dependencies between different classes related to services, controllers, components or &#39;Java Beans&#39; in general must be performed using Spring injection strategies (often with the use of the @AutoWired annotation).
+
+13 – **Logging** : Use &#39;java logging&#39; pattern for registering log events inside the code with the appropriate log level for each situation. Should not use &#39;System.out.print&#39;, &#39;System.err.print&#39;, &#39;printStackTrace&#39; or anything like that.
+
+14 – **Static content provisioning** : Static content such as JS and CSS found in public frameworks (e.g.: JQuery, Tabulator, etc.) must be embedded in the project and not be directly referenced from public repositories. Use the &#39;minimalist&#39; version whenever possible.
+
+15 – **Javascript contents in HTML pages** : Every <script> tag present in HTML pages must be kept by the end of the file and must make use of the &#39;cspNonce&#39; parameter, as shown in the example:
+
+    <script th:nonce="${cspNonce}" th:inline="javascript">
+
+16 – **Spring Security Annotations** : Every method exposing contents through user interface or REST request should be annotated with the @Secured annotation and provide specific &#39;roles&#39;. The set of all roles is enumerated in the &#39;_SystemPrivilege_&#39; class.
+
+17 – **SQL Injection** : Never ever concatenate input parameters with SQL contents. Every operation related to persistence must make use of parameterized alternatives in order to avoid SQL injection attacks.
+
+18 – **Text input** : All text-type input parameters that can be supplied by the external user must be handled before being stored in database. For example: truncating long sequence of characters if they are too big, escaping HTML-like contents, removing non-printable characters, etc.
+
+19 – **Reactive user interface** : Every user interface should be well-presented on both large desktop screens and small cell phone screens.
+
+20 – **CRUD and queries** : The user interfaces related to CRUD operations (create/update/delete) and queries must conform to a set of patterns. Query results must be paginated and include filtering capabilities.
+
+21 – **Source code quality** : All the source code must comply to the SonarQube standard settings and be reported with the following results:
+
+- Less than 3% of duplicated lines on code.
+- Maintainability minimum rating: A.
+- Reliability minimum rating: B.
+- No bugs under the following categories: Blockers, Critical, Major.
+- Security minimum rating: B.
+
+22 – **Index naming for storing data** : Every index stored in ElasticSearch related to CACAO objects must be prefixed with &#39;_cacao\ __&#39;. Data produced by the &#39;validator&#39; phase must be prefixed with &#39;_cacao\_doc\__&#39;. Data produced by the &#39;ETL&#39; phase must be prefixed with &#39;_cacao\_pub\__&#39;.
+
+23 – **Endpoint URL naming convention** : Every endpoint related to REST API must start with &#39;/api&#39;. Every endpoint must use hyphen for separating words, as in the following example: /api/analysis/vertical-horizontal-analysis .
+
+24 – **License notes** : Every Java class must include the licensing information (according to the BID license) at the beginning of the file.
