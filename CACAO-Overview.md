@@ -7,6 +7,7 @@
 The following picture illustrates all of these internal components that are part of CACAO:
 
 
+![CACAO_Overview](https://user-images.githubusercontent.com/23564485/176903615-ab35b2b7-aef1-4aec-8eb1-ad751fd1b1c4.png)
 
 Each part of CACAO runs inside a Docker container, so it&#39;s possible to deploy the whole system in different platforms, including these options: cloud, on-premises, single-server, multiple servers.
 
