@@ -1,46 +1,5 @@
 # CACAO: Installation Guide
 
-# Summary
-
-[1.Components](#_Toc107311421)
-
-[2.Minimum Requirement](#_Toc107311422)
-
-[3.Installation Steps](#_Toc107311423)
-
-[3.1.Install Firewall](#_Toc107311424)
-
-[3.2.Install GIT](#_Toc107311425)
-
-[3.3.Install DOCKER](#_Toc107311426)
-
-[3.4.Clone the GIT repository for CACAO](#_Toc107311427)
-
-[3.5.Build with Docker-Compose](#_Toc107311428)
-
-[3.6.Configure the public domain name](#_Toc107311429)
-
-[3.7.Initialize additional CACAO configuration files](#_Toc107311430)
-
-[3.8.Miscellaneous configurations for resolving some issues](#_Toc107311431)
-
-[3.9.Start all the components with Docker-Compose](#_Toc107311432)
-
-[3.10.Check components' health status](#_Toc107311433)
-
-[3.11.Hardens protection for all the internal components](#_Toc107311434)
-
-[3.12.Setup credentials for additional OpenId/OAUTH providers](#_Toc107311435)
-
-[3.13.Setup File Storage](#_Toc107311436)
-
-[3.14.Server e-mail Configuration (SMTP)](#_Toc107311437)
-
-[3.15.Synchronization between CACAO instances](#_Toc107311438)
-
-[4.Tax Administration Specific Setup](#_Toc107311439)
-
-
 # Components
 
 ##
