@@ -695,13 +695,10 @@ The SMTP settings are used by CACAO to send e-mail to users whenever necessary (
 
 CACAO requires an external SMTP service for this task. Some SMTP service providers (such as Google's GMAIL) offer the possibility to integrate with external applications, such as CACAO. It's probably a better idea to use a SMTP service provided by your own organization instead of a public external service.
 
-> **Note** : If you are using a GMAIL account for this purpose, you also need to activate one security option inside you GMail service: the ' **less secure apps**' option. You can find this option in the following link: https://www.google.com/settings/security/lesssecureapps
-
-If you are still having trouble sending e-mail using GMAIL, check your log files (web component).
-
-If you see errors like this: 'javax.mail.AuthenticationFailedException: 534-5.7.14 '
-
-Then access this: https://accounts.google.com/DisplayUnlockCaptcha
+> **Note** : If you are using a GMAIL account for this purpose, you also need to activate one security option inside you GMail service: the ' **less secure apps**' option. You can find this option in the following link: https://www.google.com/settings/security/lesssecureapps  
+> If you are still having trouble sending e-mail using GMAIL, check your log files (web component).  
+> If you see errors like this: 'javax.mail.AuthenticationFailedException: 534-5.7.14 '  
+> Then access this: https://accounts.google.com/DisplayUnlockCaptcha
 
 At CACAO web user interface, logged in as some 'System Administrator' user account, open the context menu, then follow this path:
 
@@ -771,7 +768,6 @@ The "Synchronize now" button allows for a manual process to be started. You can 
 CACAO is highly customizable for each Tax Administration. There are several features that may be configured in different ways. Some of these configurations may be performed through the web user interface provided by CACAO with different user profiles, while others may require changes to the internal configuration files using the shell. The following table summarizes all these configuration parts.
 
 > **Note**: A 'system rebuild' is the same as executing ' **docker-compose build**' at the project root using the host shell. A 'system restart' is the same as executing ' **docker-compose restart**' at the project root using the host shell.
-
 ___
 **Configuration Aspect**
 
