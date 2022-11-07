@@ -542,23 +542,20 @@ docker logs --follow web
 ```
 It should eventually produce messages like these:
 
-/\\ / \_\_\_'\_ \_\_ \_ \_(\_)\_ \_\_ \_\_ \_ \ \ \ \
+``` 
+/\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.5.4)
 
-( ( )\_\_\_ | '\_ | '\_| | '\_ \/ \_` | \ \ \ \
+11-Mar-2022 20:46:41.696  INFO --- [           main] o.i.c.w.WebApplication                   : Starting Application v1.0 ...
 
-\\/ \_\_\_)| |\_)| | | | | || (\_| | ) ) ) )
+11-Mar-2022 20:47:21.011  INFO --- [           main] o.i.c.w.WebApplication                   : Started Application in 41.645 seconds 
 
-' |\_\_\_\_| .\_\_|\_| |\_|\_| |\_\_\_, | / / / /
-
-=========|\_|==============|\_\_\_/=/\_/\_/\_/
-
-:: Spring Boot :: (v2.5.4)
-
-11-Mar-2022 20:46:41.696 INFO --- [main] o.i.c.w.WebApplication : Starting WebApplication v1.0 ...
-
-11-Mar-2022 20:47:21.011 INFO --- [main] o.i.c.w.WebApplication : Started WebApplication in 41.645 seconds
-
-You may press \<CTRL+C\> after seeing these messages in order to stop the previous LOG command.
+You may press <CTRL+C> after seeing these messages in order to stop the previous LOG command.
+``` 
 
 Start the proxy component
 ```
@@ -577,8 +574,7 @@ This setup is based on mutual trust between different players and will only work
 
 | **Actor** | **Description** | **Trust check** |
 | --- | --- | --- |
-| Authentication Service Provider | This is the company providing the authentication service. For example, it may be Google if you are using "Google Authentication", or may be Microsoft if you are using "Microsoft Azure Authentication". There are many others. | Your organization trust that this service provides reliable authentication process for verifying user's identity.
- |
+| Authentication Service Provider | This is the company providing the authentication service. For example, it may be Google if you are using "Google Authentication", or may be Microsoft if you are using "Microsoft Azure Authentication". There are many others. | Your organization trust that this service provides reliable authentication process for verifying user's identity. |
 | Client Application | Application that requires user authentication to grant access to specific functionality. This is where **CACAO** comes into play (actually your own installation of **CACAO** ). The CACAO web application is the 'client application' at the context of the authentication service. | The authentication service provider trust that the user data delivered to the client application is not misused. In case of CACAO, the only information gathered are these: e-mail address and the user name.There are no passwords and no other personal user data. |
 | Users | These are the users of the client application and are required to have account at the authentication service provider. | Your organization trust that the user account validation is enough for ensuring they legitimately represent the object of their actions in the application. |
 
@@ -607,7 +603,8 @@ docker-compose restart web
 
 After the application has restarted, the login screen of CACAO will show additional entries for logging in using these different services. For example, the login screen will look like this if you have configured CACAO to use Google Authentication:
 
-![](RackMultipart20221107-1-20srhe_html_a5260fa8beaea67d.png)
+![image](https://user-images.githubusercontent.com/23564485/200211872-05d43584-bb0c-403d-9794-0339d0d1ffea.png)
+
 
 It's possible to add configurations related to more than one application provider to be used by CACAO. For example, you may have configurations for both Google Authentication and Microsoft Azure Authentication. Additional login entries will be displayed for each one of them at CACAO login screen.
 
@@ -765,7 +762,8 @@ At CACAO web user interface, logged in as some 'System Administrator' user accou
 
 This will open the configuration screen as follows:
 
-![](RackMultipart20221107-1-20srhe_html_92350e0926aac465.png)
+![image](https://user-images.githubusercontent.com/23564485/200211955-47347bf1-2090-4ceb-bf9a-b443db7fe656.png)
+
 
 Click the 'Edit' button at the bottom of the page and then configure the following fields:
 
@@ -801,7 +799,8 @@ On the CACAO "backup", logged in as some 'System Administrator' user account, op
 
 This will open the configuration screen as follows:
 
-![Imagem 5](RackMultipart20221107-1-20srhe_html_547512810f9ace86.gif)
+![image](https://user-images.githubusercontent.com/23564485/200211988-0583d18e-9f83-4e36-9b54-e25f73f18f9f.png)
+
 
 Click the 'Edit' button at the bottom of the page and then configure the following fields:
 
@@ -823,30 +822,162 @@ The "Synchronize now" button allows for a manual process to be started. You can 
 
 CACAO is highly customizable for each Tax Administration. There are several features that may be configured in different ways. Some of these configurations may be performed through the web user interface provided by CACAO with different user profiles, while others may require changes to the internal configuration files using the shell. The following table summarizes all these configuration parts.
 
-| **Configuration Aspect** | **How to Configure** | **Who may Configure** | **Additional action needed? 1** |
-| --- | --- | --- | --- |
-| Address and name of the Tax Administration in the footer of the first page and in the footer of the other pages. | Append from file "web/src/main/resources/site-info.txt" to "app\_config\_web":
-**cat web/src/main/resources/site-info.txt >> app\_config\_web**
-For Spanish language:
-**cat web/src/main/resources/site-info-es.txt >> app\_config\_web**
-Change the following properties at the file ' **app\_config\_web**':
-app.name=...app.full.name=...app.start=...app.description=...
-ta.short.name=...ta.full.name=...ministry.short.name=...ministry.full.name=...ta.full.country=...ta.full.address=...
- | Developer or someone with access to the code repository. | Requires a 'system rebuild' and a 'system restart'. |
-| --- | --- | --- | --- |
-| Configure personalized qualifiers for taxpayers categorization | Append from file "web/src/main/resources/qualifiers.txt" to "app\_config\_web":
-**cat web/src/main/resources/qualifiers.txt >> app\_config\_web**
-For Spanish language:
-**cat web/src/main/resources/qualifiers -es.txt >> app\_config\_web**
-Change the following properties at the file ' **app\_config\_web**':
-taxpayer.qualifier.1=taxpayer.qualifier.2=taxpayer.qualifier.3=taxpayer.qualifier.4=taxpayer.qualifier.5= | Developer or someone with access to the code repository. | Requires a 'system rebuild' and a 'system restart'. |
-| Logo image presented in the first page and in the header of the other pages. | Provide two image files with different sizes replacing those ones located at module 'web' of CACAO source code (location: /web/src/main/resources/static/images):
-Cacao-logo.png(551 x 500 pixels)Cacao-logo-small.png(276x250 pixels) | Developer or someone with access to the code repository. | Requires a 'system rebuild' and a 'system restart'. |
-| Institutional page | Change the following HTML contents with text related to the Tax Administration. This file is located at module 'web' of CACAO source code (location: /web/src/main/resources/templates/legal):
-institutional.html | Developer or someone with access to the code repository. | Requires a 'system rebuild' and a 'system restart'. |
-| SMTP Settings | Change the SMTP settings using the web user interface of CACAO, logged in with some user account with the System Administrator profile.The SMTP configuration page can be located using the context menu, sub-menu 'CACAO Configurations', item 'Server e-mail configuration'. | System administrator | Just save the settings at the user interface. |
-| Document Templates | Create and edit as will any number of document templates using the web user interface of CACAO.The Document Template configuration page can be located using the context menu, item 'Document Templates'. | System administrator or Technical support | Just save the settings at the user interface and 'activate' the template. |
-| Domain Tables | Create and edit as will any number of domain tables using the web user interface of CACAO.The Domain Table configuration page can be located using the context menu, item 'Domain Tables'. | System administrator or Technical support | Just save the settings at the user interface and 'activate' the template. |
+> **Note**: A 'system rebuild' is the same as executing ' **docker-compose build**' at the project root using the host shell. A 'system restart' is the same as executing ' **docker-compose restart**' at the project root using the host shell.
 
-1 A 'system rebuild' is the same as executing ' **docker-compose build**' at the project root using the host shell. A 'system restart' is the same as executing ' **docker-compose restart**' at the project root using the host shell.
+___
+**Configuration Aspect**
+
+Address and name of the Tax Administration in the footer of the first page and in the footer of the other pages.
+
+**How to Configure**
+
+Append from file "web/src/main/resources/site-info.txt" to "app\_config\_web":
+```
+cat web/src/main/resources/site-info.txt >> app_config_web
+```
+For Spanish language:
+```
+cat web/src/main/resources/site-info-es.txt >> app_config_web
+```
+Change the following properties at the file ' **app\_config\_web**':
+```
+app.name=...
+app.full.name=...
+app.start=...
+app.description=...
+ta.short.name=...
+ta.full.name=...
+ministry.short.name=...
+ministry.full.name=...
+ta.full.country=...
+ta.full.address=... 
+```
+
+**Who may Configure**
+
+Developer or someone with access to the code repository.
+
+**Additional action needed?**
+
+Requires a 'system rebuild' and a 'system restart'.
+
+___
+**Configuration Aspect**
+
+Configure personalized qualifiers for taxpayers categorization
+
+**How to Configure**
+
+Append from file "web/src/main/resources/qualifiers.txt" to "app\_config\_web":
+```
+cat web/src/main/resources/qualifiers.txt >> app_config_web
+```
+For Spanish language:
+```
+cat web/src/main/resources/qualifiers -es.txt >> app\_config\_web
+```
+Change the following properties at the file ' **app\_config\_web**':
+```
+taxpayer.qualifier.1=
+taxpayer.qualifier.2=
+taxpayer.qualifier.3=
+taxpayer.qualifier.4=
+taxpayer.qualifier.5= 
+
+**Who may Configure**
+
+Developer or someone with access to the code repository.
+
+**Additional action needed?**
+
+Requires a 'system rebuild' and a 'system restart'.
+
+___
+**Configuration Aspect**
+
+Logo image presented in the first page and in the header of the other pages.
+
+**How to Configure**
+
+Provide two image files with different sizes replacing those ones located at module 'web' of CACAO source code (location: /web/src/main/resources/static/images):
+Cacao-logo.png(551 x 500 pixels)Cacao-logo-small.png(276x250 pixels)
+
+**Who may Configure**
+
+Developer or someone with access to the code repository.
+
+**Additional action needed?**
+
+Requires a 'system rebuild' and a 'system restart'.
+
+___
+**Configuration Aspect**
+
+Institutional page 
+
+**How to Configure**
+
+Change the following HTML contents with text related to the Tax Administration. This file is located at module 'web' of CACAO source code (location: /web/src/main/resources/templates/legal):
+institutional.html 
+
+**Who may Configure**
+
+Developer or someone with access to the code repository.
+
+**Additional action needed?**
+
+Requires a 'system rebuild' and a 'system restart'. 
+
+___
+**Configuration Aspect**
+
+SMTP Settings 
+
+**How to Configure**
+
+Change the SMTP settings using the web user interface of CACAO, logged in with some user account with the System Administrator profile.The SMTP configuration page can be located using the context menu, sub-menu 'CACAO Configurations', item 'Server e-mail configuration'.
+
+**Who may Configure**
+
+System administrator 
+
+**Additional action needed?**
+
+Just save the settings at the user interface. 
+
+___
+**Configuration Aspect**
+
+Document Templates 
+
+**How to Configure**
+
+Create and edit as will any number of document templates using the web user interface of CACAO.The Document Template configuration page can be located using the context menu, item 'Document Templates'.
+
+**Who may Configure**
+
+System administrator or Technical support 
+
+**Additional action needed?**
+
+Just save the settings at the user interface and 'activate' the template.
+
+___
+**Configuration Aspect**
+
+Domain Tables 
+
+**How to Configure**
+
+Create and edit as will any number of domain tables using the web user interface of CACAO.The Domain Table configuration page can be located using the context menu, item 'Domain Tables'.
+
+**Who may Configure**
+
+System administrator or Technical support 
+
+**Additional action needed?**
+
+Just save the settings at the user interface and 'activate' the template. 
+
+
 
