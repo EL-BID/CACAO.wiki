@@ -874,7 +874,7 @@ cat web/src/main/resources/qualifiers.txt >> app_config_web
 ```
 For Spanish language:
 ```
-cat web/src/main/resources/qualifiers -es.txt >> app\_config\_web
+cat web/src/main/resources/qualifiers -es.txt >> app_config_web
 ```
 Change the following properties at the file ' **app\_config\_web**':
 ```
@@ -883,7 +883,7 @@ taxpayer.qualifier.2=
 taxpayer.qualifier.3=
 taxpayer.qualifier.4=
 taxpayer.qualifier.5= 
-
+```
 **Who may Configure**
 
 Developer or someone with access to the code repository.
