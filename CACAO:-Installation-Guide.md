@@ -200,32 +200,21 @@ The following command line starts all CACAO services at once. This command make 
 docker-compose up -d
 ```
 By the end, it should print something like this:
-
-Creating cacao\_api\_1 ... done
-
-Creating es02 ... done
-
-Creating zookeeper ... done
-
-Creating es03 ... done
-
-Creating eureka ... done
-
-Creating es01 ... done
-
-Creating cacao\_plugin\_account\_1 ... done
-
-Creating kibana ... done
-
-Creating kafka01 ... done
-
-Creating web ... done
-
-Creating validator ... done
-
-Creating etl ... done
-
-Creating proxy ... done
+```
+Creating cacao_api_1 ... done
+Creating es02                   ... done
+Creating zookeeper              ... done
+Creating es03                   ... done
+Creating eureka                 ... done
+Creating es01                   ... done
+Creating cacao_plugin_account_1 ... done
+Creating kibana                 ... done
+Creating kafka01                ... done
+Creating web                    ... done
+Creating validator              ... done
+Creating etl                    ... done
+Creating proxy                  ... done
+```
 
   
 ## Check components' health status
@@ -235,42 +224,31 @@ You may check the status of all CACAO components using this command line:
 docker ps --format "table {{.Names}}\t{{.Status}}"
 ```
 You should expect 'Up' status in all of them. The 'uptime' should also be consistent with the time elapsed since you started all the components – except for the ' **kibana**' that will keep restarting frequently and will be fixed later.
-
-NAMES STATUS
-
-kibana Up 4 seconds
-
-proxy Up 22 minutes
-
-etl Up 22 minutes
-
-web Up 22 minutes
-
-validator Up 22 minutes
-
-kafka01 Up 24 minutes
-
-es01 Up 24 minutes
-
-eureka Up 24 minutes
-
-es03 Up 24 minutes
-
-es02 Up 24 minutes
-
-zookeeper Up 24 minutes
+```
+NAMES       STATUS
+kibana      Up 4 seconds
+proxy       Up 22 minutes
+etl         Up 22 minutes
+web         Up 22 minutes
+validator   Up 22 minutes
+kafka01     Up 24 minutes
+es01        Up 24 minutes
+eureka      Up 24 minutes
+es03        Up 24 minutes
+es02        Up 24 minutes
+zookeeper   Up 24 minutes 
+```
 
 Check for possible issues related to the 'proxy' component of CACAO running the following command:
 ```
 docker logs --tail 200 proxy
 ```
 It should end with something like this:
-
+```
 [services.d] starting services
-
 [services.d] done.
-
 Server ready
+```
 
 In case it reports errors, check for these common issues related to 'proxy' component:
 
@@ -282,41 +260,27 @@ Check the current status of 'ElasticSearch' component of CACAO running the follo
 ```
 docker exec -it es01 curl http://es01:9200/_cluster/health?pretty
 ```
-This should output something like this (most important one is 'status', highlighted here):
+This should output something like this (most important one is 'status'):
 
+```
 {
-
-"cluster\_name" : "es-docker-cluster",
-
-**"status" : "green",**
-
-"timed\_out" : false,
-
-"number\_of\_nodes" : 3,
-
-"number\_of\_data\_nodes" : 3,
-
-"active\_primary\_shards" : 17,
-
-"active\_shards" : 34,
-
-"relocating\_shards" : 0,
-
-"initializing\_shards" : 0,
-
-"unassigned\_shards" : 0,
-
-"delayed\_unassigned\_shards" : 0,
-
-"number\_of\_pending\_tasks" : 0,
-
-"number\_of\_in\_flight\_fetch" : 0,
-
-"task\_max\_waiting\_in\_queue\_millis" : 0,
-
-"active\_shards\_percent\_as\_number" : 100.0
-
+  "cluster_name" : "es-docker-cluster",
+  "status" : "green",
+  "timed_out" : false,
+  "number_of_nodes" : 3,
+  "number_of_data_nodes" : 3,
+  "active_primary_shards" : 17,
+  "active_shards" : 34,
+  "relocating_shards" : 0,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 0,
+  "delayed_unassigned_shards" : 0,
+  "number_of_pending_tasks" : 0,
+  "number_of_in_flight_fetch" : 0,
+  "task_max_waiting_in_queue_millis" : 0,
+  "active_shards_percent_as_number" : 100.0
 }
+```
 
 If the status is not 'green', you should check the produced 'LOG' for this component, using this command line:
 ```
@@ -411,9 +375,7 @@ cp docker-compose.override.ssl.yml docker-compose.override.yml
 ```
 > **Warning:** If you have already created a file named 'docker-compose.override.yml' (you probably did it if you are using a domain name provided by your organization), than you should merge the contents of both files (your existing 'docker-compose.override.yml' file and the 'docker-compose.override.ssl.yml' file) into one (the 'docker-compose.override.yml' file).
 
-> **Warning:** If you are using a customized version of 'docker-compose.yml', you may need to check the contents of 'docker-compose.override.ssl.yml' and see if they match you current
-
-configuration (e.g. check the services names and the number of their instances).
+> **Warning:** If you are using a customized version of 'docker-compose.yml', you may need to check the contents of 'docker-compose.override.ssl.yml' and see if they match you current configuration (e.g. check the services names and the number of their instances).
 
 Start the ElasticSearch nodes (and only them).
 ```
@@ -432,15 +394,13 @@ When prompted, confirm with 'y' and ENTER
 > **VERY IMPORTANT!!!** The previous command will print all the passwords at the console. COPY AND PASTE these random passwords to a safe notepad to continue with the configuration. You will only have this chance. After all the configurations are done, you SHOULD delete these annotations.
 
 Take note of login and passwords for all user accounts that were generated (most important ones: **'elastic'** and **'kibana'** )
-
+```
 Changed password for user kibana
-
-PASSWORD kibana = \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
+PASSWORD kibana = *************************
 
 Changed password for user elastic
-
-PASSWORD elastic = \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
-
+PASSWORD elastic = *********************************
+```
 Exit shell from ElasticSearch Docker container.
 ```
 exit
@@ -464,40 +424,25 @@ Test arbitrary HTTPS call to the ElasticSearch.
 docker exec --env-file .env -it es01 /bin/bash -c 'curl -k https://es01:9200 -u kibana:$KIBANA_PASSWORD'
 ```
 It should respond with a JSON content with some information, including something like this:
-
+```
 {
-
-"name" : "es01",
-
-"cluster\_name" : "es-docker-cluster",
-
-"cluster\_uuid" : "\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*",
-
-"version" : {
-
-"number" : "7.14.1",
-
-"build\_flavor" : "default",
-
-"build\_type" : "docker",
-
-"build\_hash" : "\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*",
-
-"build\_date" : "\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*",
-
-"build\_snapshot" : false,
-
-"lucene\_version" : "8.9.0",
-
-"minimum\_wire\_compatibility\_version" : "6.8.0",
-
-"minimum\_index\_compatibility\_version" : "6.0.0-beta1"
-
-},
-
-"tagline" : "You Know, for Search"
-
+  "name" : "es01",
+  "cluster_name" : "es-docker-cluster",
+  "cluster_uuid" : "**********************",
+  "version" : {
+    "number" : "7.14.1",
+    "build_flavor" : "default",
+    "build_type" : "docker",
+    "build_hash" : "***************************",
+    "build_date" : "***************************",
+    "build_snapshot" : false,
+    "lucene_version" : "8.9.0",
+    "minimum_wire_compatibility_version" : "6.8.0",
+    "minimum_index_compatibility_version" : "6.0.0-beta1"
+  },
+  "tagline" : "You Know, for Search"
 }
+```
 
 Start Kibana component of CACAO.
 ```
@@ -505,12 +450,12 @@ docker-compose up -d kibana
 ```
 Test arbitrary HTTPS call to the Kibana.
 ```
-docker exec --env-file .env -it kibana /bin/bash -c 'curl -k https://kibana:5601/kibana/api/spaces/space -u elastic:$ELASTIC\_PASSWORD'
+docker exec --env-file .env -it kibana /bin/bash -c 'curl -k https://kibana:5601/kibana/api/spaces/space -u elastic:$ELASTIC_PASSWORD'
 ```
 It should respond with a JSON content with something like this:
-
-[{"id":"default","name":"Default","description":"This is your default space!","color":"#00bfb3","disabledFeatures":[],"\_reserved":true}]
-
+```
+[{"id":"default","name":"Default","description":"This is your default space!","color":"#00bfb3","disabledFeatures":[],"_reserved":true}]
+```
 In case of errors, check the LOG entries of Kibana for possible error messages:
 ```
 docker exec -it kibana tail /usr/share/kibana/logs/kibana.log
@@ -591,17 +536,17 @@ Usually, the authentication provider will not charge your organization for this 
 Some authentication providers may also inform about an expiration date for using these application credentials (perhaps 2 years or more), so you must keep it in mind. Once it has expired, you will probably have to generate a new secret and update the CACAO configuration with it.
 
 The configuration settings inside CACAO ' **app\_config\_web**' configuration file will look something like this:
-
+```
 spring.security.oauth2.client.registration.{provider}.client-id={client id}
 
 spring.security.oauth2.client.registration.{provider}.client-secret={client secret}
-
+```
 The {provider} part of the configuration name will be something related to the provider's name (e.g.: 'google', 'facebook', 'azure'). The {client id} and the {client secret} are provided to you as part of the application registration steps at the authentication provider.
 
 After changing the ' **app\_config\_web**' configuration file, you have to restart the CACAO web component using this command line:
-
+```
 docker-compose restart web
-
+```
 After the application has restarted, the login screen of CACAO will show additional entries for logging in using these different services. For example, the login screen will look like this if you have configured CACAO to use Google Authentication:
 
 ![image](https://user-images.githubusercontent.com/23564485/200211872-05d43584-bb0c-403d-9794-0339d0d1ffea.png)
@@ -610,7 +555,7 @@ After the application has restarted, the login screen of CACAO will show additio
 It's possible to add configurations related to more than one application provider to be used by CACAO. For example, you may have configurations for both Google Authentication and Microsoft Azure Authentication. Additional login entries will be displayed for each one of them at CACAO login screen.
 
 Just to illustrate, the following boxes summarizes some of the steps required for two common authentication providers. Please note that these instructions are based on the provider's web pages and may be outdated by the time you perform these steps.
-
+___
 **How to Setup Google Authentication (Login with Google)**
 
 - Create a Google account and create a **Project** (see https://cloud.google.com/resource-manager/docs/creating-managing-projects).
@@ -673,6 +618,8 @@ spring.security.oauth2.client.registration.google.client-secret=\<copy here your
 
 - Restart CACAO as previously instructed and try to login using 'Login with Google' button at CACAO login screen.
 
+
+___
 **How to Setup Microsoft Azure Authentication (Login with Microsoft)**
 
 These instructions assume you already have configured a ' **Tenant**' at Microsoft Azure for your organization.
