@@ -91,9 +91,9 @@ sudo systemctl enable ufw
 
 Just in case you don't have GIT installed yet, follow these steps in order to install it. You may skip this chapter if you already have GIT installed. This is a fast set of operations that may be completed in a few seconds.
 ```
-sudoyum update -y
+sudo yum update -y
 
-sudoyum install git -y
+sudo yum install git -y
 ```
   
 ## Install DOCKER
@@ -146,9 +146,10 @@ docker-compose build
 ```
 Several messages will be printed to the screen while running the previous command. Just wait for all the building operation. The last successful line should be something like this:
 
-**Successfully tagged cacao\_proxy:latest**
+`Successfully tagged cacao_proxy:latest`
 
   
+
 ## Configure the public domain name
 
 It's important to have an external public domain name to be assigned to CACAO. This will be used for automatically issuing a valid certificate related to the provided domain name (the SSL certificate is managed by CACAO itself). Let's say it's called ' **CACAO.MYDOMAIN.ORG**' (please don't simply copy this name, but use your own name instead). So you may configure this domain with a command line like this (just replace the fictious domain name with the actual one):
