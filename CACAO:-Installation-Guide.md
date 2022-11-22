@@ -924,4 +924,77 @@ System administrator or Technical support
 Just save the settings at the user interface and 'activate' the template. 
 
 
+## Customizating the icons displayed in CACAO
+
+CACAO has some files with images that are displayed in different places. These files are stored inside the folder /web/src/main/resources/static/images. Some of these images are very common ones, but some are specific to a Tax Administration, which means it may be necessary to replace them in different deployments.  
+Fortunately you don't have to change lines of source code nor even the internal files in order to change these images. These files are referred by application properties. So, just like the previous session, these settings may be customized via app_config properties. The properties related to logo files are the following:
+
+|Property name in 'app_config_web'|Description|Default value|
+|-----------------------------|-----------|-------------|
+|logo.cacao    | This is the application logotype. It's displayed on the front page and also inside the internal pages. | images/Cacao-logo.png | 
+|logo.cacao.small    | This is a smaller version of the same logotype referred by logo.cacao. | images/Cacao-logo-small.png | 
+|logo.miniature	  | This is a miniature of the application logotype. It's displayed on the browser in some situations (e.g. when you are saving it as a 'favourite'). This is the only image that must be presented in '.ICO' file format. | /images/favicon.ico |
+
+In order to replace the logotype, you must perform two tasks: a) provide the file with the image to be used (must be either PNG or JPEG file formats) and b) provide the corresponding application property referring the file.
+
+The first task (providing the image to be used) may be accomplished with the following steps:
+
+1. Create a directory in the host computer for storing all the image files. For example, you may create a directory 'my-images' inside the directory where you installed CACAO. Save all your image files inside this directory, but nothing else, because this directory will be exposed to the Internet.
+
+2. Change the 'docker-compose.override.yml' file in order to create a 'bind mount' of this local directory into the container related to the 'web' component of CACAO. This is accomplished by including one line inside the session 'services > web > volumes'.  
+The way you provide the location of the local directory is according to the following pattern:
+```
+name1:name2:mode
+```
+Where 'name1' is the absolute or relative path to the local directory with image files, 'name2' is some name that will be mapped inside CACAO (we will refer to this name later on), and 'mode' is the internal notation for the permissions (we will use 'ro' to indicate 'read only' permission).  
+To sum up, please look at the following example of how to configure this inside the 'docker-compose.override.yml' file:
+
+```
+services:
+  web:
+    volumes:
+      - ./my-images:/var/my-images:ro
+```
+In the previous example you defined that the local directory called 'my-images' located at the same level as the file 'docker-compose.override.yml' must be bound to the container internal directory '/var/my-images' with read-only rights (since the application doesn't need to change it at all).
+
+This is another example mapping a directory at a different location '/usr/lib/images-for-cacao'.
+
+```
+services:
+  web:
+    volumes:
+      - /usr/lib/images-for-cacao:/var/my-images:ro
+```
+In the previous example you defined that the local directory called 'images-for-cacao located inside the local absolute directory '/usr/lib' must be bound to the container internal directory '/var/my-images' with read-only rights.
+
+The second task (referring the files with the custom images) may be accomplished with the following steps:
+
+1. Edit the file 'app_config_web' and includes a new line for the internal property 'images2.location'. This property tells to CACAO where it should look for additional image files.   
+
+**Important**: the location informed with the internal property 'images2.location' is **not** the location at your host computer, but the name you provided in the docker-compose' configuration file after the first colon (the name2 of the pattern). In both of the previous examples it was '/var/my-images'. So, if you followed the previous examples, this property should be set like this:
+```
+images2.location=file:/var/my-images
+```
+
+2. Edit the file 'app_config_web' and includes new lines for each of the property you want to change. Each line must start with the property name you want to change (e.g. 'logo.ta'), followed by the equal sign '=', followed by the location of the file and the file name.  
+
+**Important**: since you have already provided the previous property 'images2.location', CACAO will then use the fixed prefix name '/images2/' as alias to the actual location of the images. Because of that, all the other properties related to images will always refer to the constant location '/images2', regardless of the actual names you provided before.
+
+The following example shows how to change some of these properties:
+```
+logo.cacao=/images2/my-logo-for-ta.png 
+logo.cacao.small=/images2/my-logo-for-ta-small.png  
+```
+
+In the previous example we have replaced both logotypes. The file names must correspond to the names of the actual files. The location is fixed '/images2', because CACAO creates this name as an alias to the actual location.
+
+3. Restart the application if it's already running.
+
+After doing changes to the 'app_config_web' file and to the 'docker-compose.override.yml' file, you must restart the application using the following commands:
+
+```
+docker-compose stop web
+
+docker-compose up -d web
+```
 
