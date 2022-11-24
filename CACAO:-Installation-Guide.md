@@ -931,9 +931,10 @@ Fortunately you don't have to change lines of source code nor even the internal 
 
 |Property name in 'app_config_web'|Description|Default value|
 |-----------------------------|-----------|-------------|
-|logo.cacao    | This is the application logotype. It's displayed on the front page and also inside the internal pages. | images/Cacao-logo.png | 
+|logo.cacao    | This is the application logotype. It's displayed on the front page and also inside the internal pages. | images/background_image.jpg | 
 |logo.cacao.small    | This is a smaller version of the same logotype referred by logo.cacao. | images/Cacao-logo-small.png | 
 |logo.miniature	  | This is a miniature of the application logotype. It's displayed on the browser in some situations (e.g. when you are saving it as a 'favourite'). This is the only image that must be presented in '.ICO' file format. | /images/favicon.ico |
+|logo.ta  | This is the image of the Tax Administration. It *MUST* be replaced. The default is the IADB logo. | /images/IDB White.4df387c76316.svg |
 
 In order to replace the logotype, you must perform two tasks: a) provide the file with the image to be used (must be either PNG or JPEG file formats) and b) provide the corresponding application property referring the file.
 
