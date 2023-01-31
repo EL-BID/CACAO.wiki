@@ -1,6 +1,6 @@
 # Creating new document templates
 
-## Scenario 1
+## Scenario
 
 **File format:** Consider this scenario:
 
@@ -22,7 +22,7 @@ GL Account Number: 40000-10-00-000 Oil Sales Intl-E&P-G&A-G&A
 - import all this data into CACAO as customized structure
 - build reports for retrieving imported data as dashboards
 
-### Step 1 - Create Document Template
+## Step 1 - Create Document Template
 
 CACAO has two abstract concepts regarding documents: TEMPLATES and INPUTS. The 'TEMPLATE' is some sort of 'table' that we want to keep stored in CACAO for performing all the data analysis, reports, and dashboards. For holding accounting information, we may define different templates, one for each data structure, like these: Chart of Accounts, Opening Balances, Journal, General Ledger, Statement of Incomes, etc. We define one or more INPUT's for any particular TEMPLATE in order to tell the system how the incoming data should be processed. Each TEMPLATE should have at least one INPUT, but it's possible to define multiple INPUT's for the same TEMPLATE if we want to give alternative options for feeding information into the same data structure. For example, we may find it necessary to feed information coming from different taxpayers given in different file formats, such as PDF, XLSX and DOCX.
 
@@ -97,7 +97,7 @@ Once you have provided all the information regarding a template, click the 'Save
 
 We are almost done. We just did the first part (we defined the 'structure' o four data). Now we need to specify 'how' this data is going to be fetched from incoming files. This is what we will see in the next chapter.
 
-### Step 2 – Define an Input and Field Mappings
+## Step 2 – Define an Input and Field Mappings
 
 In the previous step we defined the 'template', which accounts for the final structure of our data. In this step we need to inform to CACAO the means for retrieving this information out of the incoming files. This is what we call 'Document Input'. For each template you may inform multiple alternative ways (multiple document inputs). But in this example we are only going to inform one Document Input: one related to the Excel file that we just described at the beginning.
 
@@ -188,7 +188,7 @@ After all these configurations, press the ' **Save**' button for saving these de
 
 It may seem to be a lot of effort for importing one file. In fact, it's expected to be used for multiple files, including one or more taxpayers and one or more periods. Once you do this work for one file, you will ' **reuse**' it as many times you want, if the other files follows the same 'structure' you provided.
 
-### Step 3 – Import the File
+## Step 3 – Import the File
 
 Since we already have one template configured with the input format that matches our needs, let's just go for the step needed for 'importing' the file.
 
@@ -227,7 +227,7 @@ You may check the progress of the entire operation by refreshing the 'All Upload
 - VALID – The validation phase has finished, and the file was considered 'valid' (or at least 'partially valid' if you did turn on this option at template configuration). But the operation did not finish yet. It's still performing other important steps.
 - PROCESSED – All the procedures have been completed and the data is available for reports and dashboards at CACAO.
 
-### Step 4 – Create a simple Dashboard
+## Step 4 – Create a simple Dashboard
 
 CACAO has many built-in features related to 'accounting'. But you are free to create your own 'reports' and 'dashboards', including different types of charts, over any combination of data fields and matching criteria.
 
