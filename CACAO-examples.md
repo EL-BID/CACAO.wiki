@@ -2,7 +2,7 @@
 
 ## 1.	Clearing all the data
 
-In order to delete all the current data, execute the following command line using the ‘System operations’ feature. WARNING: DO NOT DO IT IN PRODUCTION, BECAUSE IT WILL DELETE ALL THE EXISTING DATA OF THE ENTIRE SYSTEM!!!
+In order to delete all the current data, execute the following command line using the ‘System operations’ feature. WARNING: `**DO NOT DO IT IN PRODUCTION, BECAUSE IT WILL DELETE ALL THE EXISTING DATA OF THE ENTIRE SYSTEM!!!**`
 
 delete -a
 
