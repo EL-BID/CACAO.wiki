@@ -48,6 +48,8 @@ It's also possible to host CACAO at a 'cloud environment' using any of these ser
 
 > **NOTE**: It's discouraged to use economic ephemeral instances for hosting CACAO, such as EC2 ' **SPOT**' instances, due to their high instability.
 
+It's also possible to run a smaller version of CACAO, with less features, for local tests (i.e. without exposing to the Internet). This small version requires only 8 GB of memory, and it's referred in this documentation as 'demo version' (for demonstrations only).
+
 
 # Installation Steps
 
@@ -172,6 +174,8 @@ services:
 
 In this case you don't need to provide a specific 'access token'.
 
+You can bypass this configuration if you are only interested on the 'demo version' deployment, for running only as localhost.
+
   
 ## Initialize additional CACAO configuration files
 
@@ -215,6 +219,14 @@ Creating validator              ... done
 Creating etl                    ... done
 Creating proxy                  ... done
 ```
+
+As an alternative to the previous command line, if you are only interested on the 'demo version' deployment, without the requirement to expose CACAO to the Internet and with more relaxed security measures (i.e. without automatic updates of SSL certificates, etc), you may use the following command line instead:
+
+```
+docker-compose -f demo.yml up -d
+```
+
+The previous command line will only start one instance of ElasticSearch (not 3 of them, as the default deployment) and it won't start the 'proxy' component (which means it will be less secure, so you should be careful about this option). In the 'demo version', the web application will be available at the port 8888 (not the default port 443) and it will use a self-signed certificate - which means the web browser will complain about the security issue. Nonetheless, it may be an quick option for strictly local testing.
 
   
 ## Check components' health status
@@ -299,6 +311,10 @@ It should open the first page of CACAO, like this:
 
 ![image](https://user-images.githubusercontent.com/23564485/200210709-30729850-7db6-415f-8771-f3b7a0d0d730.png)
 
+If you have deployed the 'demo version', the URL will be different, like this one:
+
+https://localhost:8888/
+
 
 If the first page screen is not showing, check the error message. These are common issues that may arise at this stage:
 
@@ -315,6 +331,9 @@ In this case, you may try a quick fix running the following command line:
 ```
 docker exec -it proxy /usr/sbin/nginx -c /config/nginx/nginx.conf -s reload
 ```
+
+> **Note** : if you did the 'demo version' deployment, you are already done. There is no need to keep following the next sessions. But keep in mind that this 'demo version' deployment is less secure, so it should not be used in hosts exposed to the Internet.
+
   
 ## Hardens protection for all the internal components
 
