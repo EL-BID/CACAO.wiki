@@ -6,7 +6,7 @@
 
 Here we present some of our findings, considering different testing environments with different sizes and considering a particular file structure.
 
-## Data structure used for tests 
+# Data structure used for tests 
 
 For the purpose of testing different file sizes, we begin defining a data structure that resembles a real case scenario: 'Sales' operations. This is a simple data structure containing only a few columns identifing taxpayers, consumers, products and prices. This is what it looks like:
 
@@ -30,18 +30,45 @@ This is what this random data looks like with these parameters.
 
 Using the same command line with different values for the 'lrec' parameter (which is used for defining the 'number of lines') we have created three different files with different sizes:
 
-100.000 lines 
-1.000.000 lines 
-10.000.000 lines 
+100,000 lines 
+1,000,000 lines 
+10,000,000 lines 
 
 In some of our testes we have used the CSV file format, and in others we have used the XLSX file format.
 
 
-## Results
+# Results
 
 We have tested CACAO with the same test files in three different computer environments with different memory specifications for the 'validator' component (i.e.: not only the total memory in each testing machine is different, but also the total memory configured for the 'validator' component within 'docker-compose.yml' is also different). 
 
-These are the results:
+These are the results
 
+> Note: the memory informed is the memory reserved for the 'validator' component alone - the actual memory for the entire system is bigger.
 
+2 GB RAM, 4 CPU (AMD @ 2.5 GHz) 
+
+| Rows in File | File Type | File Size | Duration/Outcome in Validator
+| -- | -- | -- | --
+| 100,000 | XLSX | 10 MB | 3 min
+| 100,000 | CSV | 12 MB | 2 min
+| 1,000,000 | CSV | 129 MB | Error: Out of Memory
+| 10,000,000 | CSV | 1.2 GB | - did not test - 
+
+8 GB RAM, 4 CPU (AMD @ 2.5 GHz) 
+
+| Rows in File | File Type | File Size | Duration/Outcome in Validator
+| -- | -- | -- | --
+| 100,000 | XLSX | 10 MB | 2 min
+| 100,000 | CSV | 12 MB | 2 min
+| 1,000,000 | CSV | 129 MB | 5 min
+| 10,000,000 | CSV | 1.2 GB | Error: Out of Memory 
+
+24 GB RAM, 6 CPU (Intel Core i7 @ 3.6 GHz) 
+
+| Rows in File | File Type | File Size | Duration/Outcome in Validator
+| -- | -- | -- | --
+| 100,000 | XLSX | 10 MB | 2 min
+| 100,000 | CSV | 12 MB | 2 min
+| 1,000,000 | CSV | 129 MB | 5 min
+| 10,000,000 | CSV | 1.2 GB | 19 min 
 
