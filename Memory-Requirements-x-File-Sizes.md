@@ -67,8 +67,8 @@ These are the results
 
 | Rows in File | File Type | File Size | Duration/Outcome in Validator
 | -- | -- | -- | --
-| 100,000 | XLSX | 10 MB | 2 min
-| 100,000 | CSV | 12 MB | 2 min
-| 1,000,000 | CSV | 129 MB | 5 min
+| 100,000 | XLSX | 10 MB | 15 sec
+| 100,000 | CSV | 12 MB | 17 sec
+| 1,000,000 | CSV | 129 MB | 2 min
 | 10,000,000 | CSV | 1.2 GB | 19 min 
 
