@@ -114,8 +114,7 @@ sudo usermod -a -G docker $USER
 
 sudo systemctl enable docker
 ```
-
-# Install DOCKER on Rocky Linux 
+If you are using an operating system that does not have Docker by default, such as Rocky Linux 10, use the commands below to install it.
 
 ```
 sudo dnf update -y
