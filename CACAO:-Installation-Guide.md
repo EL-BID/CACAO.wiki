@@ -114,6 +114,22 @@ sudo usermod -a -G docker $USER
 
 sudo systemctl enable docker
 ```
+
+## Install DOCKER on Rock Linux 
+
+```
+sudo dnf update -y
+
+sudo dnf install -y dnf-plugins-core
+
+sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+
+sudo usermod -a -G docker $USER
+
+sudo systemctl enable --now docker
+```
 \<logout and and login again\>
 ```
 sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
