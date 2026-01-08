@@ -115,7 +115,7 @@ sudo usermod -a -G docker $USER
 sudo systemctl enable docker
 ```
 
-## Install DOCKER on Rock Linux 
+# Install DOCKER on Rocky Linux 
 
 ```
 sudo dnf update -y
