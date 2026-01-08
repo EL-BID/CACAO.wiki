@@ -167,13 +167,13 @@ docker compose build plugin_account
 
 docker compose build es01 es02 es03
 
-docker compose build validator
-
 docker compose build kibana
 
 docker compose build kafka
 
 docker compose build eureka
+
+docker compose build validator
 
 docker compose build web
 ``` 
