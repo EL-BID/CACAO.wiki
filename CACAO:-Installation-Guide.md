@@ -131,7 +131,7 @@ sudo sysctl -w vm.max_map_count=262144
 
 If this is the first time you are installing CACAO, you have to download the source code from the GIT repository. Just proceed as follows. The first command line will prompt for a valid account credentials (login and password) with access to the GIT repository where the CACAO project is currently shared. This is a fast operation that may be completed in a few seconds.
 ```
-git clone https://github.com/gustavohbf/cacao.git
+git clone https://github.com/EL-BID/CACAO.git
 ```
 In case of error with the previous command, make sure you have been granted access to the GIT repository.
 
