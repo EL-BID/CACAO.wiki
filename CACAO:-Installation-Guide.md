@@ -153,7 +153,7 @@ cd cacao
 
 The following command will download all the artifacts needed and compile all CACAO modules. Downloading all the required dependencies from the public repositories may take a while. If this is the first time compiling it, it may take several minutes or a few hours to complete, depending on the Internet connection bandwidth and on other external factors.
 ```
-docker-compose build
+docker compose build
 ```
 Several messages will be printed to the screen while running the previous command. Just wait for all the building operation. The last successful line should be something like this:
 
