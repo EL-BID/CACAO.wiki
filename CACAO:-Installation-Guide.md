@@ -162,12 +162,19 @@ Several messages will be printed to the screen while running the previous comman
 Occasionally, Docker Compose may throw errors due to missing artifacts during compilation. If this happens, compile the projects as shown below.
 ```
 docker compose build api
+
 docker compose build plugin_account
-docker compose build valildator
+
+docker compose build validator
+
 docker compose build es01 es02 es03
+
 docker compose build kibana
+
 docker compose build kafka
+
 docker compose build eureka
+
 docker compose build web
 ``` 
 
