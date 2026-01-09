@@ -393,7 +393,7 @@ conf/copy_certs.sh
 ```
 docker stop kibana
 
-docker run -it --name temp-kibana --rm -v cacao_kibana-conf:/dest -w /dest alpine /bin/sh
+docker run -d -it --name temp-kibana --rm -v cacao_kibana-conf:/dest -w /dest alpine /bin/sh
 
 docker exec -it temp-kibana mkdir -p /dest/certs
 
