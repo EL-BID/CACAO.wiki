@@ -151,7 +151,7 @@ After completing the source code cloning, get inside the created subdirectory in
 cd cacao
 ```
   
-## Build with Docker-Compose
+## Build with Docker Compose
 
 The following command will download all the artifacts needed and compile all CACAO modules. Downloading all the required dependencies from the public repositories may take a while. If this is the first time compiling it, it may take several minutes or a few hours to complete, depending on the Internet connection bandwidth and on other external factors.
 ```
@@ -225,11 +225,11 @@ sudo systemctl enable --now chronyd
 systemctl status chronyd
 ```
   
-## Start all the components with Docker-Compose
+## Start all the components with Docker Compose
 
 The following command line starts all CACAO services at once. This command make take a few minutes to complete.
 ```
-docker-compose up -d
+docker compose up -d
 ```
 By the end, it should print something like this:
 ```
@@ -251,7 +251,7 @@ Creating proxy                  ... done
 As an alternative to the previous command line, if you are only interested on the 'demo version' deployment, without the requirement to expose CACAO to the Internet and with more relaxed security measures (i.e. without automatic updates of SSL certificates, etc), you may use the following command line instead:
 
 ```
-docker-compose -f demo.yml up -d
+docker compose -f demo.yml up -d
 ```
 
 The previous command line will only start one instance of ElasticSearch (not 3 of them, as the default deployment) and it won't start the 'proxy' component (which means it will be less secure, so you should be careful about this option). In the 'demo version', the web application will be available at the port 8888 (not the default port 443) and it will use a self-signed certificate - which means the web browser will complain about the security issue. Nonetheless, it may be an quick option for strictly local testing.
