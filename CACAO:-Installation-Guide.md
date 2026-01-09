@@ -89,13 +89,15 @@ When prompted, confirm the last command (with 'y' and 'ENTER').
 sudo systemctl enable ufw
 ```
   
-## Install GIT
+## Install GIT and Unzip
 
-Just in case you don't have GIT installed yet, follow these steps in order to install it. You may skip this chapter if you already have GIT installed. This is a fast set of operations that may be completed in a few seconds.
+Just in case you don't have GIT or Unzip installed yet, follow these steps in order to install it. You may skip this chapter if you already have GIT and Unzip installed. This is a fast set of operations that may be completed in a few seconds.
 ```
 sudo yum update -y
 
 sudo yum install git -y
+
+sudo yum install unzip -y
 ```
   
 ## Install DOCKER
