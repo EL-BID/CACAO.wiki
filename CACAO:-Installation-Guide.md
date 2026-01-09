@@ -412,7 +412,7 @@ docker compose up -d kibana
 ```
 After all the certificates have been copied, stop the running components with this command:
 ```
-docker-compose stop web etl validator kibana es01 es02 es03
+docker stop web etl validator kibana es01 es02 es03
 ```
 > **Warning** : never ever run 'docker-compose **down'** with this deployment, otherwise you may loose important data.
 
@@ -426,7 +426,7 @@ cp docker-compose.override.ssl.yml docker-compose.override.yml
 
 Start the ElasticSearch nodes (and only them).
 ```
-docker-compose up -d es01 es02 es03
+docker compose up -d es01 es02 es03
 ```
 Access shell inside ElasticSearch Docker container
 ```
