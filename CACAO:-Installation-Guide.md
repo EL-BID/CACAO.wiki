@@ -407,7 +407,7 @@ docker cp conf/kibana/kibana.key temp-kibana:/dest/certs/kibana.key
 
 docker stop temp-kibana
 
-docker up -d kibana
+docker compose up -d kibana
 
 ```
 After all the certificates have been copied, stop the running components with this command:
