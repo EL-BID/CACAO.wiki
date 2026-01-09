@@ -414,7 +414,7 @@ After all the certificates have been copied, stop the running components with th
 ```
 docker stop web etl validator kibana es01 es02 es03
 ```
-> **Warning** : never ever run 'docker-compose **down'** with this deployment, otherwise you may loose important data.
+> **Warning** : never ever run 'docker compose **down'** with this deployment, otherwise you may loose important data.
 
 Make the SSL configurations to be used by default, running the following command line:
 ```
@@ -493,7 +493,7 @@ It should respond with a JSON content with some information, including something
 
 Start Kibana component of CACAO.
 ```
-docker-compose up -d kibana
+docker compose up -d kibana
 ```
 Test arbitrary HTTPS call to the Kibana.
 ```
@@ -527,7 +527,7 @@ echo 'es.ssl.verifyhost=false' | tee -a app_config_web app_config_etl app_config
 ```
 Start the remaining CACAO application components.
 ```
-docker-compose up -d web etl validator
+docker compose up -d web etl validator
 ```
 Check the LOG entries for errors.
 ```
@@ -552,7 +552,7 @@ You may press <CTRL+C> after seeing these messages in order to stop the previous
 
 Start the proxy component
 ```
-docker-compose up -d proxy
+docker compose up -d proxy
 ```
 Try to access CACAO using your browser, just like you did before. In case it fails with the ' **Bad Gateway**' error, just try a quick fix running the following command line:
 ```
@@ -592,7 +592,7 @@ The {provider} part of the configuration name will be something related to the p
 
 After changing the ' **app\_config\_web**' configuration file, you have to restart the CACAO web component using this command line:
 ```
-docker-compose restart web
+docker compose restart web
 ```
 After the application has restarted, the login screen of CACAO will show additional entries for logging in using these different services. For example, the login screen will look like this if you have configured CACAO to use Google Authentication:
 
@@ -814,7 +814,7 @@ The "Synchronize now" button allows for a manual process to be started. You can 
 
 CACAO is highly customizable for each Tax Administration. There are several features that may be configured in different ways. Some of these configurations may be performed through the web user interface provided by CACAO with different user profiles, while others may require changes to the internal configuration files using the shell. The following table summarizes all these configuration parts.
 
-> **Note**: A 'system rebuild' is the same as executing ' **docker-compose build**' at the project root using the host shell. A 'system restart' is the same as executing ' **docker-compose restart**' at the project root using the host shell.
+> **Note**: A 'system rebuild' is the same as executing ' **docker compose build**' at the project root using the host shell. A 'system restart' is the same as executing ' **docker compose restart**' at the project root using the host shell.
 ___
 **Configuration Aspect**
 
@@ -1041,8 +1041,8 @@ In the previous example we have replaced both logotypes. The file names must cor
 After doing changes to the 'app_config_web' file and to the 'docker-compose.override.yml' file, you must restart the application using the following commands:
 
 ```
-docker-compose stop web
+docker compose stop web
 
-docker-compose up -d web
+docker compose up -d web
 ```
 
